@@ -2,6 +2,8 @@
 
 My learning log on the way to becoming a software engineer.
 
+🗺️ **[See my climb](map/)**: an interactive mountain map of this roadmap.
+
 ## Goal
 
 1. **First:** Software engineer (backend and full-stack)

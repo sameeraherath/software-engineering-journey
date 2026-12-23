@@ -1,0 +1,1090 @@
+/* ============================================================
+   Time-of-day themes.
+   Each phase only sets CSS variables. Everything in the scene
+   reads these variables, and transitions make the change smooth.
+   ============================================================ */
+
+.app {
+  /* night is the default */
+  --sky-top: #0b1026;
+  --sky-mid: #1b2a4a;
+  --sky-bottom: #33456b;
+  --sun: #ffe066;
+  --cloud: #3a4766;
+  --cloud-o: 0.55;
+  --mtn-far: #24324d;
+  --snow-far: #8492b0;
+  --mtn: #2b3a55;
+  --mtn-shade: #1d2840;
+  --rock: #141d33;
+  --snow: #c9d4ea;
+  --forest-slope: #16263b;
+  --forest-far: #12213a;
+  --forest-mid: #0c1826;
+  --forest-near: #050a12;
+  --ground: #0c1724;
+  --trail: #4b4a46;
+  --trail-dash: #8c8676;
+  --stars: 1;
+  --fireflies: 1;
+  --mist: 0.08;
+  --lantern: 1;
+  --birds: 0;
+  --tint: #0a1a3a;
+  --tint-o: 0.18;
+  --fog: #5d6a88;
+  --label-bg: rgba(10, 16, 30, 0.78);
+  --label-text: #eef2fb;
+  --label-sub: #a7b3cc;
+}
+
+.app[data-phase='dawn'] {
+  --sky-top: #34406e;
+  --sky-mid: #c98aa6;
+  --sky-bottom: #ffc58f;
+  --sun: #ffad66;
+  --cloud: #ffd0c0;
+  --cloud-o: 0.85;
+  --mtn-far: #8a7fa0;
+  --snow-far: #f2d6dc;
+  --mtn: #6a6788;
+  --mtn-shade: #4b4868;
+  --rock: #3d3a58;
+  --snow: #ffe5df;
+  --forest-slope: #36465a;
+  --forest-far: #303f52;
+  --forest-mid: #1f2a39;
+  --forest-near: #0d141e;
+  --ground: #1d2733;
+  --trail: #7a6a62;
+  --trail-dash: #d9b8a4;
+  --stars: 0.25;
+  --fireflies: 0.15;
+  --mist: 0.75;
+  --lantern: 0.45;
+  --birds: 0.8;
+  --tint: #ff9a6b;
+  --tint-o: 0.07;
+  --fog: #f3d9dc;
+}
+
+.app[data-phase='morning'] {
+  --sky-top: #5ea6e6;
+  --sky-mid: #a5d2f2;
+  --sky-bottom: #f7e5bd;
+  --sun: #ffd76b;
+  --cloud: #ffffff;
+  --cloud-o: 0.95;
+  --mtn-far: #9fb6c8;
+  --snow-far: #eef5fb;
+  --mtn: #7a8da1;
+  --mtn-shade: #5b6c80;
+  --rock: #4f5f73;
+  --snow: #fffaf0;
+  --forest-slope: #3f6a52;
+  --forest-far: #3c6650;
+  --forest-mid: #274a38;
+  --forest-near: #11261b;
+  --ground: #223b2c;
+  --trail: #8f7a5c;
+  --trail-dash: #f1dcb4;
+  --stars: 0;
+  --fireflies: 0;
+  --mist: 0.4;
+  --lantern: 0;
+  --birds: 1;
+  --tint: #ffd27a;
+  --tint-o: 0.05;
+  --fog: #eef3f8;
+}
+
+.app[data-phase='day'] {
+  --sky-top: #3a8ade;
+  --sky-mid: #7dbbef;
+  --sky-bottom: #cfe8fa;
+  --sun: #ffe45c;
+  --cloud: #ffffff;
+  --cloud-o: 0.95;
+  --mtn-far: #a4bdd3;
+  --snow-far: #ffffff;
+  --mtn: #7d91a6;
+  --mtn-shade: #5a6d84;
+  --rock: #4d5e72;
+  --snow: #ffffff;
+  --forest-slope: #3d6f4d;
+  --forest-far: #3a6a4a;
+  --forest-mid: #244a33;
+  --forest-near: #0f2619;
+  --ground: #213f2c;
+  --trail: #94805f;
+  --trail-dash: #f5e6c4;
+  --stars: 0;
+  --fireflies: 0;
+  --mist: 0;
+  --lantern: 0;
+  --birds: 0.8;
+  --tint: #ffffff;
+  --tint-o: 0;
+  --fog: #eef3f8;
+}
+
+.app[data-phase='evening'] {
+  --sky-top: #272a59;
+  --sky-mid: #b8577c;
+  --sky-bottom: #ff9e58;
+  --sun: #ff8a4c;
+  --cloud: #f2a088;
+  --cloud-o: 0.85;
+  --mtn-far: #765876;
+  --snow-far: #e7b5b0;
+  --mtn: #5a4b6b;
+  --mtn-shade: #3c3150;
+  --rock: #2f2742;
+  --snow: #ffd5c0;
+  --forest-slope: #2e2c45;
+  --forest-far: #2b2843;
+  --forest-mid: #1c1a2f;
+  --forest-near: #0b0a14;
+  --ground: #1a1729;
+  --trail: #6a5650;
+  --trail-dash: #e0a98a;
+  --stars: 0.15;
+  --fireflies: 0.5;
+  --mist: 0.12;
+  --lantern: 0.85;
+  --birds: 0.5;
+  --tint: #ff6a3d;
+  --tint-o: 0.06;
+  --fog: #b9909e;
+}
+
+/* ============================================================
+   Page
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: #070b14;
+  color: #eef2fb;
+  font-family:
+    'Nunito',
+    ui-rounded,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* The map fills the screen. On a narrow (phone) screen it is wider
+   than the screen, so you can pan it sideways like a real map. */
+.map-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.map-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.scene {
+  display: block;
+  overflow: visible;
+  height: 100%;
+  width: max(100%, calc(100dvh * 1.45));
+}
+
+/* ============================================================
+   Scene colours (all from the variables above)
+   ============================================================ */
+
+.scene * {
+  transition:
+    fill 2.5s ease,
+    stop-color 2.5s ease,
+    opacity 2.5s ease,
+    stroke 2.5s ease;
+}
+
+.sky-top {
+  stop-color: var(--sky-top);
+}
+.sky-mid {
+  stop-color: var(--sky-mid);
+}
+.sky-bottom {
+  stop-color: var(--sky-bottom);
+}
+.sun-stop {
+  stop-color: var(--sun);
+}
+.sun-disc {
+  fill: var(--sun);
+}
+
+.stars {
+  opacity: var(--stars);
+}
+.star {
+  fill: #fff;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+.shooting-star {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100 400;
+  stroke-dashoffset: 100;
+  animation: shoot 9s linear infinite;
+}
+
+.clouds {
+  fill: var(--cloud);
+  opacity: var(--cloud-o);
+}
+.cloud-drift.slow {
+  animation: drift 90s linear infinite alternate;
+}
+.cloud-drift.fast {
+  animation: drift 60s linear infinite alternate-reverse;
+}
+
+.birds {
+  opacity: var(--birds);
+}
+.bird {
+  fill: none;
+  stroke: #2b2b3a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: flap 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.birds {
+  animation: fly 40s linear infinite;
+}
+
+.mtn-far {
+  fill: var(--mtn-far);
+}
+.snow-far {
+  fill: var(--snow-far);
+  opacity: 0.8;
+}
+.mtn {
+  fill: var(--mtn);
+}
+.mtn-shade {
+  fill: var(--mtn-shade);
+}
+.rock-lines path {
+  fill: none;
+  stroke: var(--rock);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.snow {
+  fill: var(--snow);
+}
+
+.forest-slope {
+  fill: var(--forest-slope);
+}
+.forest-far {
+  fill: var(--forest-far);
+}
+.forest-mid {
+  fill: var(--forest-mid);
+}
+.forest-near {
+  fill: var(--forest-near);
+}
+.trunk {
+  opacity: 0.85;
+}
+.ground {
+  fill: var(--ground);
+}
+.sway {
+  animation: sway 7s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+.mist {
+  fill: #fff;
+  opacity: var(--mist);
+  filter: blur(18px);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+.fireflies {
+  opacity: var(--fireflies);
+}
+.firefly {
+  fill: #fff6a8;
+  filter: drop-shadow(0 0 4px #ffe76a);
+  animation: firefly 6s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+.tint {
+  fill: var(--tint);
+  opacity: var(--tint-o);
+  mix-blend-mode: multiply;
+}
+
+/* ----- trail ----- */
+.trail path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trail-bed {
+  stroke: var(--trail);
+  stroke-width: 14;
+  opacity: 0.8;
+}
+.trail-dash {
+  stroke: var(--trail-dash);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+  opacity: 0.9;
+}
+.trail-walked {
+  stroke: #ffcf5a;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 6px rgba(255, 207, 90, 0.7));
+}
+.trail-side {
+  stroke: var(--trail-dash);
+  stroke-width: 3;
+  stroke-dasharray: 1 10;
+  opacity: 0.7;
+}
+
+/* ----- camps ----- */
+.camp {
+  cursor: pointer;
+  outline: none;
+}
+.camp .hit {
+  fill: transparent;
+}
+.camp .shadow {
+  fill: #000;
+  opacity: 0.3;
+}
+.camp .tent {
+  fill: var(--tent, #8b909c);
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.camp .tent-side {
+  fill: rgba(0, 0, 0, 0.18);
+}
+.camp .tent-door {
+  fill: #1a1a22;
+}
+.camp .pole {
+  stroke: #3a2c20;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.camp .flag-cloth {
+  fill: var(--flag, #b9bec9);
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 1;
+}
+.camp .flag-num {
+  font-size: 9px;
+  font-weight: 900;
+  fill: #1a1a22;
+  pointer-events: none;
+}
+.camp .lantern {
+  fill: #ffd36b;
+  opacity: calc(0.25 + var(--lantern) * 0.75);
+}
+.camp .lantern-glow {
+  fill: #ffcf6a;
+  opacity: calc(var(--lantern) * 0.22);
+  filter: blur(14px);
+}
+
+.camp-progress {
+  --tent: #e9a23b;
+  --flag: #ffc14d;
+}
+.camp-done {
+  --tent: #4caf6a;
+  --flag: #6fe08f;
+}
+.camp-optional .tent {
+  stroke-dasharray: 4 3;
+}
+.camp-foggy .camp-body,
+.camp-foggy .camp-label {
+  opacity: 0.55;
+}
+.camp .fog {
+  fill: var(--fog);
+  opacity: 0.45;
+  filter: blur(8px);
+}
+
+.camp-label rect:first-child {
+  fill: var(--label-bg);
+  stroke: rgba(255, 255, 255, 0.12);
+}
+.camp-label .l1 {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--label-text);
+}
+.camp-label .l2 {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--label-sub);
+}
+.camp-label .bar-bg {
+  fill: rgba(255, 255, 255, 0.15);
+}
+.camp-label .bar {
+  fill: #ffcf5a;
+}
+.camp:focus-visible .camp-label rect:first-child,
+.camp:hover .camp-label rect:first-child {
+  stroke: #ffcf5a;
+  stroke-width: 2;
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.wave {
+  animation: wave 1.2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* ----- signposts ----- */
+.signpost .post {
+  fill: #5a3d26;
+}
+.signpost .board {
+  fill: #b98a55;
+  stroke: #5a3d26;
+  stroke-width: 2;
+}
+.signpost .sign-text {
+  font-size: 11px;
+  font-weight: 800;
+  fill: #2c1d10;
+}
+
+.summit-flag line {
+  stroke: #3a2c20;
+  stroke-width: 4;
+}
+.summit-flag path {
+  fill: #ef6f6c;
+}
+
+/* ----- hiker ----- */
+.hiker .shadow {
+  fill: #000;
+  opacity: 0.3;
+}
+.hiker .pants {
+  fill: #2e3b55;
+}
+.hiker .boot {
+  fill: #3a2616;
+}
+.hiker .pack {
+  fill: #8a5a2b;
+}
+.hiker .bedroll {
+  fill: #3f8f5a;
+}
+.hiker .jacket {
+  fill: #e4573d;
+}
+.hiker .skin {
+  fill: #e8b48a;
+}
+.hiker .eye {
+  fill: #222;
+}
+.hiker .beanie {
+  fill: #f6c453;
+}
+.hiker .stick {
+  stroke: #6b4a2a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.hiker .headlamp {
+  fill: #fff7c2;
+  opacity: calc(0.3 + var(--lantern) * 0.7);
+}
+.hiker .headlamp-beam {
+  fill: #fff4b0;
+  opacity: calc(var(--lantern) * 0.25);
+  filter: blur(3px);
+}
+.hiker {
+  animation: idle 3s ease-in-out infinite;
+}
+.hiker.walking {
+  animation: bob 0.4s ease-in-out infinite;
+}
+.hiker .leg {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+.hiker.walking .leg-front {
+  animation: step 0.4s ease-in-out infinite alternate;
+}
+.hiker.walking .leg-back {
+  animation: step 0.4s ease-in-out infinite alternate-reverse;
+}
+
+/* ============================================================
+   UI on top of the map
+   ============================================================ */
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  pointer-events: none;
+}
+.topbar > * {
+  pointer-events: auto;
+}
+.brand h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.chip,
+.btn,
+.icon-btn,
+.time-menu button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 16, 30, 0.72);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip:hover,
+.btn:hover,
+.icon-btn:hover {
+  border-color: #ffcf5a;
+}
+:focus-visible {
+  outline: 2px solid #ffcf5a;
+  outline-offset: 2px;
+}
+
+.time-badge {
+  position: relative;
+}
+.time-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(10, 16, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  min-width: 150px;
+  z-index: 5;
+}
+.time-menu button {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-color: transparent;
+  background: transparent;
+}
+.time-menu button:hover,
+.time-menu button.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* altitude meter */
+.altimeter {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.alt-value {
+  font-weight: 900;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.72);
+}
+.alt-track {
+  position: relative;
+  width: 10px;
+  height: min(46vh, 340px);
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.alt-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  background: linear-gradient(to top, #5ec98a, #ffcf5a);
+  transition: height 1s ease;
+}
+.alt-tick {
+  position: absolute;
+  left: 16px;
+  transform: translateY(50%);
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.75;
+}
+.alt-caption {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.bottombar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  pointer-events: none;
+}
+.bottombar > * {
+  pointer-events: auto;
+}
+.hint {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.72);
+  backdrop-filter: blur(8px);
+}
+.btn {
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.btn.ghost {
+  opacity: 0.8;
+}
+.btn.danger {
+  background: #c8463a;
+  border-color: #c8463a;
+}
+
+/* ----- stage panel ----- */
+.panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(420px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  background: rgba(12, 18, 32, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 8px;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffcf5a;
+}
+.panel h2 {
+  margin: 4px 0;
+  font-size: 26px;
+  font-weight: 900;
+}
+.tagline {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.panel-progress {
+  position: relative;
+  margin: 8px 20px 4px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.panel-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #5ec98a, #ffcf5a);
+  transition: width 0.5s ease;
+}
+.panel-progress span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.panel-body {
+  padding: 8px 20px 20px;
+  overflow-y: auto;
+}
+.panel h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+.project {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.project h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.project p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.check:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.check .box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  font-weight: 900;
+  color: #0c1220;
+  transition: all 0.2s ease;
+}
+.check input:focus-visible + .box {
+  outline: 2px solid #ffcf5a;
+  outline-offset: 2px;
+}
+.check.is-done .box {
+  background: #5ec98a;
+  border-color: #5ec98a;
+}
+.check.is-done span:last-child {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.apply-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  background: rgba(255, 207, 90, 0.12);
+  border: 1px solid rgba(255, 207, 90, 0.3);
+}
+.readme-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #ffcf5a;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ----- reset confirm ----- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+.confirm {
+  max-width: 360px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #121a2c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.confirm h2 {
+  margin: 0 0 8px;
+}
+.confirm p {
+  margin: 0 0 18px;
+  opacity: 0.8;
+  font-size: 14px;
+}
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ----- phone ----- */
+@media (max-width: 640px) {
+  .brand p {
+    display: none;
+  }
+  .altimeter {
+    top: 76px;
+    transform: none;
+    left: 12px;
+  }
+  .alt-track {
+    height: 28vh;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  /* bottom sheet */
+  .panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 78dvh;
+  }
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes shoot {
+  0%,
+  88% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -400;
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(60px);
+  }
+}
+@keyframes fly {
+  from {
+    transform: translateX(-500px);
+  }
+  to {
+    transform: translateX(1800px);
+  }
+}
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.4);
+  }
+}
+@keyframes sway {
+  from {
+    transform: skewX(-0.6deg);
+  }
+  to {
+    transform: skewX(0.6deg);
+  }
+}
+@keyframes firefly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.1;
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(14px, -18px);
+    opacity: 0.8;
+  }
+  80% {
+    transform: translate(-10px, -6px);
+    opacity: 0.2;
+  }
+}
+@keyframes wave {
+  from {
+    transform: skewY(-6deg) scaleX(0.92);
+  }
+  to {
+    transform: skewY(6deg) scaleX(1);
+  }
+}
+@keyframes idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes step {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+/* People who turn off motion in their OS settings get a still scene. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
